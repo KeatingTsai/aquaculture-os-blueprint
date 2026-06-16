@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 養殖數據平台 — 產品藍圖 | Aquaculture OS</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#1a1a2e; --bg2:#16213e; --bg3:#0f3460;
+  --accent:#e94560; --accent2:#533483;
+  --ink:#1f2733; --muted:#5b6675; --line:#e6e9ef;
+  --card:#ffffff; --soft:#f8f9fa; --good:#1f9d6f; --warn:#e0a200; --bad:#d64545;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; font-family:"Inter",system-ui,-apple-system,"Segoe UI","Noto Sans TC",Roboto,"PingFang TC","Microsoft JhengHei",sans-serif;
+  color:var(--ink); background:var(--soft); line-height:1.7; font-size:15px;
+}
+a{color:var(--bg3); text-decoration:none}
+
+/* HERO */
+.hero{
+  background:linear-gradient(135deg,var(--bg1),var(--bg2) 45%,var(--bg3));
+  color:#fff; padding:64px 24px 56px; text-align:center;
+}
+.hero .eyebrow{letter-spacing:.25em; font-size:12px; opacity:.75; text-transform:uppercase}
+.hero h1{font-size:38px; margin:14px 0 6px; font-weight:700}
+.hero .sub{font-size:17px; opacity:.9; max-width:760px; margin:0 auto 22px}
+.hero .tagline{font-size:15px; opacity:.8; max-width:820px; margin:0 auto 26px; font-style:italic; border-left:3px solid var(--accent); padding:6px 16px; text-align:left; display:inline-block}
+.chips{display:flex; gap:10px; justify-content:center; flex-wrap:wrap}
+.chip{background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.22); padding:6px 14px; border-radius:999px; font-size:13px}
+
+/* LAYOUT */
+.wrap{display:flex; max-width:1180px; margin:0 auto; gap:28px; padding:28px 20px 60px}
+nav.toc{
+  position:sticky; top:18px; align-self:flex-start; width:230px; flex:0 0 230px;
+  background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; box-shadow:0 6px 18px rgba(20,30,60,.06);
+  max-height:calc(100vh - 40px); overflow:auto;
+}
+nav.toc h4{margin:2px 0 10px; font-size:12px; letter-spacing:.1em; color:var(--muted); text-transform:uppercase}
+nav.toc a{display:block; padding:7px 10px; border-radius:8px; color:var(--muted); font-size:14px; margin-bottom:2px}
+nav.toc a:hover{background:var(--soft); color:var(--ink)}
+nav.toc a.active{background:linear-gradient(135deg,var(--bg3),var(--accent2)); color:#fff; font-weight:500}
+main{flex:1; min-width:0}
+
+section{
+  background:var(--card); border:1px solid var(--line); border-radius:16px;
+  padding:30px 30px 26px; margin-bottom:26px; box-shadow:0 6px 18px rgba(20,30,60,.05);
+}
+section h2{font-size:25px; margin:0 0 4px; display:flex; align-items:center; gap:10px}
+section .lead{color:var(--muted); margin:0 0 20px; font-size:14.5px}
+h3{font-size:18px; margin:26px 0 10px; padding-left:12px; border-left:4px solid var(--accent)}
+h4{font-size:15px; margin:18px 0 8px; color:var(--bg2)}
+
+/* TABLES */
+.tbl{width:100%; border-collapse:collapse; margin:10px 0 14px; font-size:13.5px; overflow:hidden; border-radius:10px; border:1px solid var(--line)}
+.tbl th{background:var(--bg2); color:#fff; text-align:left; padding:10px 12px; font-weight:500; font-size:13px}
+.tbl td{padding:10px 12px; border-top:1px solid var(--line); vertical-align:top}
+.tbl tbody tr:nth-child(even){background:var(--soft)}
+.tbl tbody tr:hover{background:#eef3fb}
+.tbl code{background:#eef1f6; padding:1px 6px; border-radius:5px; font-size:12.5px}
+.wide{overflow-x:auto}
+
+.good{color:var(--good); font-weight:600}
+.warn{color:var(--warn); font-weight:600}
+.bad{color:var(--bad); font-weight:600}
+
+/* FLOW CHAINS */
+.flow{display:flex; flex-wrap:wrap; align-items:stretch; gap:0; margin:16px 0}
+.flow .node{
+  background:linear-gradient(135deg,#f3f6fc,#e9eefb); border:1px solid #d7e0f3; border-radius:12px;
+  padding:12px 16px; font-size:13.5px; min-width:120px; display:flex; align-items:center; text-align:center; justify-content:center;
+}
+.flow .arrow{display:flex; align-items:center; color:var(--accent); font-size:22px; padding:0 8px}
+
+/* CALLOUTS */
+.callout{border-radius:12px; padding:14px 16px; margin:14px 0; font-size:14px; border:1px solid}
+.callout.tip{background:#eefaf4; border-color:#bfe8d4}
+.callout.risk{background:#fdeeee; border-color:#f5c9c9}
+.callout.note{background:#eef3fb; border-color:#cfdcf2}
+.callout b{display:block; margin-bottom:4px}
+
+/* RANK / SCORE */
+.rankbar{display:flex; align-items:center; gap:10px; margin:8px 0}
+.rankbar .label{width:120px; font-weight:600}
+.rankbar .bar{flex:1; height:18px; background:var(--soft); border-radius:9px; overflow:hidden; border:1px solid var(--line)}
+.rankbar .fill{height:100%; background:linear-gradient(90deg,var(--bg3),var(--accent))}
+.rankbar .val{width:54px; text-align:right; color:var(--muted); font-size:13px}
+
+/* ERD groups */
+.erd{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px; margin:14px 0}
+.erd .ent{background:var(--soft); border:1px solid var(--line); border-radius:12px; padding:14px}
+.erd .ent h5{margin:0 0 8px; font-size:14px; color:var(--bg2); border-bottom:1px dashed var(--line); padding-bottom:6px}
+.erd .ent ul{margin:0; padding-left:16px; font-size:12.5px; color:var(--muted)}
+.erd .ent li{margin:2px 0}
+.erd .ent .pk{color:var(--accent); font-weight:600}
+
+/* timeline */
+.timeline{position:relative; margin:18px 0 6px; padding-left:26px}
+.timeline:before{content:""; position:absolute; left:8px; top:6px; bottom:6px; width:3px; background:linear-gradient(var(--bg3),var(--accent))}
+.tl{position:relative; margin-bottom:18px; background:var(--soft); border:1px solid var(--line); border-radius:12px; padding:14px 16px}
+.tl:before{content:""; position:absolute; left:-22px; top:18px; width:13px; height:13px; border-radius:50%; background:var(--accent); border:3px solid #fff; box-shadow:0 0 0 2px var(--accent)}
+.tl h4{margin:0 0 8px; color:var(--bg2)}
+.tl .meta{display:flex; flex-wrap:wrap; gap:8px; margin-top:8px}
+.tl .meta span{background:#fff; border:1px solid var(--line); border-radius:999px; padding:3px 10px; font-size:12px; color:var(--muted)}
+
+.specgrid{display:grid; grid-template-columns:160px 1fr; gap:0; border:1px solid var(--line); border-radius:12px; overflow:hidden}
+.specgrid div{padding:11px 14px; border-top:1px solid var(--line); font-size:14px}
+.specgrid div:nth-child(-n+2){border-top:none}
+.specgrid .k{background:var(--bg2); color:#fff; font-weight:500}
+
+.entry{display:flex; flex-wrap:wrap; gap:10px; align-items:stretch; margin:14px 0}
+.entry .e{flex:1; min-width:150px; background:linear-gradient(135deg,#f3f6fc,#eaf0fb); border:1px solid #d7e0f3; border-radius:12px; padding:12px 14px; font-size:13px}
+.entry .e b{color:var(--bg3)}
+
+footer{background:var(--bg1); color:#cdd5e6; padding:34px 20px; font-size:13px}
+footer .fwrap{max-width:1180px; margin:0 auto}
+footer h4{color:#fff; margin:0 0 12px}
+footer .tbl th{background:#0c1830}
+footer .tbl td{border-color:#283655; color:#cdd5e6}
+footer .tbl tbody tr:nth-child(even){background:#15233f}
+footer .disc{margin-top:18px; opacity:.7; font-size:12px}
+
+@media (max-width:900px){
+  nav.toc{display:none}
+  .wrap{flex-direction:column; padding:18px 14px}
+  .hero h1{font-size:30px}
+  .specgrid{grid-template-columns:120px 1fr}
+}
+@media print{
+  nav.toc{display:none}
+  .wrap{display:block; max-width:none}
+  section{box-shadow:none; break-inside:avoid; page-break-inside:avoid}
+  .hero{padding:30px}
+  body{font-size:12px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="eyebrow">Aquaculture Operating System · 產品藍圖</div>
+  <h1>AI 養殖數據平台</h1>
+  <div class="sub">不只是 Dashboard，而是養殖業的「決策作業系統 + 數據徵信中心」。從養蝦灘頭堡出發，複製到魚、家禽，最終服務全亞洲。</div>
+  <div class="tagline">「當我管理養殖池時，幫我在災難發生前 12 小時預警、並告訴我今天該做什麼，讓我不要整池歸零、不要浪費飼料。」</div>
+  <div class="chips">
+    <span class="chip">📦 完整模式 Full Mode</span>
+    <span class="chip">👔 對象：創辦人／高層</span>
+    <span class="chip">🏝 灘頭堡：台灣</span>
+    <span class="chip">🦐 MVP 品類：養蝦</span>
+    <span class="chip">📅 2026-06-16</span>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="toc">
+    <h4>目錄</h4>
+    <a href="#p1">Part 1 · 產業分析＋策略</a>
+    <a href="#p2">Part 2 · 資料模型 ERD</a>
+    <a href="#p3">Part 3 · Dashboard</a>
+    <a href="#p4">Part 4 · AI 模型</a>
+    <a href="#p5">Part 5 · 商業模式</a>
+    <a href="#p6">Part 6 · 5 年路線圖</a>
+    <a href="#entry">⭐ 最佳切入點</a>
+    <a href="#spec">📋 產品規格摘要</a>
+  </nav>
+
+  <main>
+
+  <!-- PART 1 -->
+  <section id="p1">
+    <h2>🧭 Part 1 · 產業分析 + 策略診斷</h2>
+    <p class="lead">量級估算，作策略排序用途；投資決策前須以一手產業報告（漁業署、農業部畜牧統計、FAO、Rabobank）替換。</p>
+
+    <h3>四大產業逐項分析</h3>
+    <div class="wide">
+    <table class="tbl">
+      <thead><tr><th>產業</th><th>市場規模</th><th>主要痛點</th><th>最大成本</th><th>最大風險</th><th>數據化程度</th><th>潛力</th></tr></thead>
+      <tbody>
+        <tr><td><b>🦐 養蝦</b></td><td>全球養殖蝦 ~$40–50B；台灣產值 NT$30–50 億，內需大於產能（缺口＝商機）</td><td>弧菌/白點整池暴斃、水質崩盤快、FCR 浪費</td><td>飼料 40–60%</td><td class="bad">疾病性整池死亡（單一事件損 50–100%）</td><td>低，但 IoT 滲透最快</td><td class="good">⭐⭐⭐⭐⭐</td></tr>
+        <tr><td><b>🐟 養魚</b></td><td>全球水產 &gt;$300B；台灣數百億 NT$，石斑/鰻魚有外匯價值</td><td>水質與溶氧、飼料浪費、病害、收成時點難抓</td><td>飼料 40–60%</td><td class="warn">水質崩盤＋病害＋極端氣候</td><td>低偏中，與蝦共用感測器與模型</td><td class="good">⭐⭐⭐⭐</td></tr>
+        <tr><td><b>🐔 養雞</b></td><td>四大最大，台灣肉雞+蛋品 NT$600 億+</td><td>禽流感、環控影響增重、產蛋率衰退、數據孤島</td><td>飼料 55–70%</td><td class="bad">禽流感整場撲殺＋飼料價格波動</td><td>中（兩極化），整合層空白</td><td class="good">⭐⭐⭐⭐</td></tr>
+        <tr><td><b>🪿 養鵝</b></td><td>台灣產值 NT$40–60 億，高單價家禽</td><td>繁殖率低、季節性、雛鵝死亡高、極度分散</td><td>飼料＋雛鵝</td><td class="warn">禽流感＋繁殖季波動</td><td>極低，付費力與成熟度低</td><td>⭐⭐</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3>AI 切入適合度評分（TOP 排序）</h3>
+    <div class="rankbar"><div class="label">🥇 養蝦</div><div class="bar"><div class="fill" style="width:96%"></div></div><div class="val">26/30</div></div>
+    <div class="rankbar"><div class="label">🥈 養魚/水產</div><div class="bar"><div class="fill" style="width:80%"></div></div><div class="val">24/30</div></div>
+    <div class="rankbar"><div class="label">🥉 養雞/家禽</div><div class="bar"><div class="fill" style="width:76%"></div></div><div class="val">23/30</div></div>
+    <div class="rankbar"><div class="label">養鵝</div><div class="bar"><div class="fill" style="width:46%"></div></div><div class="val">14/30</div></div>
+    <p class="lead" style="margin-top:10px">維度：市場規模 · 痛點急迫/賠率 · IoT 可採集性 · 客戶付費力 · 模型可複用性 · 變現路徑清晰度（各 1–5）。</p>
+
+    <h4>🏆 最適合 AI 切入 TOP 5（含策略性擴充候選）</h4>
+    <table class="tbl">
+      <tbody>
+        <tr><td>🥇 <b>養蝦</b></td><td>痛點最致命、感測器最便宜、單位價值最高 → <span class="good">MVP 灘頭堡</span></td></tr>
+        <tr><td>🥈 <b>養魚／水產</b></td><td>與蝦共用模型骨架，一套平台打兩個市場 → 第二品類（同引擎）</td></tr>
+        <tr><td>🥉 <b>養雞／家禽</b></td><td>市場最大、付費力最強，但需換骨架、巨頭環伺 → 放量市場（第二曲線）</td></tr>
+        <tr><td>4️⃣ <b>養豬（建議新增）</b></td><td>亞洲最大畜牧產值、非洲豬瘟後數位化需求暴增 → 規模化第三曲線</td></tr>
+        <tr><td>5️⃣ <b>養鵝／其他禽類</b></td><td>利基，隨家禽引擎順帶覆蓋 → 長尾擴充，不單獨投資</td></tr>
+      </tbody>
+    </table>
+
+    <h3>策略診斷（Rumelt Kernel）</h3>
+    <div class="callout note"><b>Diagnosis 核心挑戰</b>真正問題不是「缺 Dashboard」，而是<strong>關鍵決策（投餵/換水/用藥/出售）仍靠老師傅經驗，且一次錯誤＝整池歸零</strong>。資料分散、未數位化、且決策與資料脫節。</div>
+    <div class="callout note"><b>Guiding Policy 指導方針</b>不做「又一個監控儀表板」，而做<strong>會給每日行動指令的養殖決策 OS</strong>——先用單一品類（蝦）× 單一致命痛點打穿，建立「資料 → 預測 → 每日建議」閉環，再橫向複製。</div>
+    <div class="callout note"><b>Coherent Actions 連貫行動</b>① IoT 降低採集摩擦 → ② 資料標準化建跨場護城河 → ③ AI 建議產生可驗證行動建立信任 → ④ 跨場資料越多模型越準（<strong>資料網路效應＝難複製</strong>）。</div>
+
+    <h4>DHM 護城河檢核</h4>
+    <table class="tbl">
+      <tbody>
+        <tr><td><b>D 驚艷</b></td><td class="good">✅ 提前 12 小時警告溶氧崩盤、避免整池損失，是會讓養殖戶尖叫的時刻</td></tr>
+        <tr><td><b>H 難複製</b></td><td class="good">✅✅ 跨場跨季的養殖結果標註資料是真護城河，後進者拿不到歷史資料</td></tr>
+        <tr><td><b>M 隨規模提升毛利</b></td><td class="good">✅ SaaS 邊際成本趨零，新增魚塭幾乎不增成本</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout risk"><b>⚠️ 兩個關鍵策略風險（Part 5/6 正面處理）</b>① 軟體可做，但需綁 IoT 硬體取得資料——這是最大執行風險；② 已有感測器商/環控商，差異化必須是「OS＋每日行動建議＋跨場資料」而非賣硬體。</div>
+  </section>
+
+  <!-- PART 2 -->
+  <section id="p2">
+    <h2>🗄 Part 2 · 資料模型設計（ERD）</h2>
+    <p class="lead">OS 地基，決定能不能跨產業複製。以下為「邏輯模型」，非物理部署模型。</p>
+
+    <h3>五個設計原則</h3>
+    <table class="tbl">
+      <tbody>
+        <tr><td>1</td><td><b>多租戶</b>：頂層 <code>organization</code>，每筆資料帶 <code>org_id</code>，SaaS 資料隔離</td></tr>
+        <tr><td>2</td><td><b>生產單元統一抽象</b>：池塘/魚塭/蝦池/雞舍共用 <code>production_unit</code>，以 <code>unit_type</code> 區分 → <span class="good">跨產業擴展關鍵</span></td></tr>
+        <tr><td>3</td><td><b>環境資料用長表</b>：<code>metric_type</code> 主檔 + <code>environment_reading</code> 一行一讀數，新增指標零改表</td></tr>
+        <tr><td>4</td><td><b>批次是宇宙中心</b>：成本/投餵/死亡/環境/收成/AI 全掛在 <code>batch</code>，FCR/毛利/ROI 才算得出</td></tr>
+        <tr><td>5</td><td><b>派生指標不落地用視圖</b>：FCR/毛利/ROI/存活率為計算結果，避免資料不一致</td></tr>
+      </tbody>
+    </table>
+
+    <h3>實體關聯（ERD）</h3>
+    <div class="flow">
+      <div class="node">ORGANIZATION</div><div class="arrow">→</div>
+      <div class="node">FARM</div><div class="arrow">→</div>
+      <div class="node">ZONE</div><div class="arrow">→</div>
+      <div class="node">PRODUCTION_UNIT</div><div class="arrow">→</div>
+      <div class="node">BATCH<br>（核心）</div>
+    </div>
+    <div class="erd">
+      <div class="ent"><h5>場域主檔</h5><ul>
+        <li><span class="pk">ORGANIZATION</span> org_id, name, country, tier</li>
+        <li><span class="pk">FARM</span> farm_id, org_id, industry_type, lat/lng</li>
+        <li><span class="pk">ZONE</span> zone_id, farm_id</li>
+        <li><span class="pk">PRODUCTION_UNIT</span> unit_id, unit_type, area_m2, volume_m3, status</li>
+      </ul></div>
+      <div class="ent"><h5>生物資料</h5><ul>
+        <li><span class="pk">SPECIES</span> species_id, category, typical_cycle_days</li>
+        <li><span class="pk">BATCH</span> batch_id, unit_id, species_id, stocking_date, expected_harvest_date, status</li>
+        <li><span class="pk">STOCKING_EVENT</span> quantity, avg_weight_g, seed_unit_cost</li>
+      </ul></div>
+      <div class="ent"><h5>環境資料（長表）</h5><ul>
+        <li><span class="pk">METRIC_TYPE</span> code(do/ph/salinity/ammonia/humidity/air_temp), unit, normal_min/max</li>
+        <li><span class="pk">ENVIRONMENT_READING</span> unit_id, device_id, metric_id, measured_at, value</li>
+        <li><span class="pk">SENSOR_DEVICE</span> device_type, status, last_seen_at</li>
+      </ul></div>
+      <div class="ent"><h5>飼料資料</h5><ul>
+        <li><span class="pk">FEED_PRODUCT</span> brand, protein_pct, unit_cost</li>
+        <li><span class="pk">FEEDING_LOG</span> batch_id, feed_id, quantity_kg, cost</li>
+        <li>FCR 在 BATCH_FINANCIAL_SUMMARY（派生）</li>
+      </ul></div>
+      <div class="ent"><h5>生產事件</h5><ul>
+        <li><span class="pk">GROWTH_SAMPLING</span> avg_weight_g, estimated_population</li>
+        <li><span class="pk">MORTALITY_LOG</span> dead_count, suspected_cause</li>
+        <li><span class="pk">HEALTH_EVENT</span> disease, medication, med_cost</li>
+        <li><span class="pk">HARVEST_EVENT</span> quantity, total_weight_kg, avg_size_g, sale_unit_price</li>
+      </ul></div>
+      <div class="ent"><h5>財務資料</h5><ul>
+        <li><span class="pk">COST_ENTRY</span> category(feed/seed/energy/labor/med), amount</li>
+        <li><span class="pk">REVENUE_ENTRY</span> amount</li>
+        <li><span class="pk">BATCH_FINANCIAL_SUMMARY</span> total_cost, total_revenue, gross_profit, roi_pct, fcr, survival_rate（全派生）</li>
+      </ul></div>
+      <div class="ent"><h5>AI 輸出</h5><ul>
+        <li><span class="pk">AI_PREDICTION</span> target, predicted_value, confidence</li>
+        <li><span class="pk">AI_RECOMMENDATION</span> suggested_feed_kg, water_change, medication_needed, sell_now, rationale</li>
+        <li><span class="pk">ALERT</span> severity, metric_code, message, acknowledged</li>
+      </ul></div>
+    </div>
+
+    <h3>派生指標的資料層公式</h3>
+    <table class="tbl">
+      <tbody>
+        <tr><td>存活率</td><td><code>(投放數 − Σ死亡數) / 投放數</code></td></tr>
+        <tr><td>生物量 (kg)</td><td><code>estimated_population × avg_weight_g / 1000</code></td></tr>
+        <tr><td>FCR</td><td><code>Σ累計投餌量 / (當前生物量 − 期初生物量)</code></td></tr>
+        <tr><td>毛利</td><td><code>總收入 − 總成本</code></td></tr>
+        <tr><td>ROI(%)</td><td><code>毛利 / 總成本 × 100</code></td></tr>
+      </tbody>
+    </table>
+    <div class="callout risk"><b>⚠️ 最弱環節</b><code>ENVIRONMENT_READING</code> 在感測器每分鐘上報下會爆量。正式架構須把時序資料拆到 time-series DB（TimescaleDB / InfluxDB），關聯式庫只存彙總。此圖是邏輯模型，物理分層留到 Part 6。</div>
+  </section>
+
+  <!-- PART 3 -->
+  <section id="p3">
+    <h2>📊 Part 3 · Dashboard 設計</h2>
+    <p class="lead">三張 Dashboard 對應三種決策節奏：CEO 看「月/季的錢與風險」、場長看「每日的池與異常」、AI 看「未來的預測與時機」。</p>
+
+    <h3>🎩 CEO Dashboard（每週／每月）</h3>
+    <div class="wide">
+    <table class="tbl">
+      <thead><tr><th>KPI</th><th>計算公式</th><th>資料來源</th><th>健康基準（蝦）</th></tr></thead>
+      <tbody>
+        <tr><td>總收入</td><td><code>Σ REVENUE_ENTRY.amount</code></td><td>REVENUE_ENTRY</td><td>—</td></tr>
+        <tr><td>毛利率</td><td><code>毛利 / 總收入 × 100</code></td><td>REVENUE/COST_ENTRY</td><td>25–40%</td></tr>
+        <tr><td>ROI</td><td><code>毛利 / 總成本 × 100</code></td><td>BATCH_FINANCIAL_SUMMARY</td><td>&gt;30%</td></tr>
+        <tr><td>死亡率（整體）</td><td><code>1 − (Σ收成數 / Σ投放數)</code></td><td>STOCKING/HARVEST</td><td>&lt;30%</td></tr>
+        <tr><td>預測產量</td><td><code>Σ AI_PREDICTION(harvest, biomass)</code></td><td>AI_PREDICTION</td><td>—</td></tr>
+        <tr><td>每公斤生產成本</td><td><code>總成本 / 總收成重量kg</code></td><td>COST/HARVEST</td><td>越低越好</td></tr>
+        <tr><td class="bad">在養資產風險值</td><td><code>Σ(在養批次成本 × 疾病風險分)</code></td><td>BATCH/AI_PREDICTION</td><td>CEO 最該看</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3>🧑‍🌾 場長 Dashboard（每日／即時）</h3>
+    <div class="wide">
+    <table class="tbl">
+      <thead><tr><th>KPI</th><th>計算 / 定義</th><th>預警邏輯</th></tr></thead>
+      <tbody>
+        <tr><td>每池燈號</td><td>f(水質偏離度, 死亡趨勢, 攝食率)</td><td>紅=critical</td></tr>
+        <tr><td>異常警報</td><td><code>value &lt; normal_min OR &gt; normal_max</code></td><td>溶氧&lt;3→紅</td></tr>
+        <tr><td>溶氧 DO</td><td>最新 environment_reading(do)</td><td>&lt;4 警告 / &lt;3 危急</td></tr>
+        <tr><td>成長率</td><td><code>(本次avg_weight−上次)/間隔天數</code></td><td>低於曲線→黃</td></tr>
+        <tr><td>投餌量（今日）</td><td>Σ今日 feeding_log vs AI 建議</td><td>偏離±20%→提示</td></tr>
+        <tr><td>攝食率/殘餌</td><td><code>實投/應投</code></td><td>驟降→疾病前兆</td></tr>
+        <tr><td>距收成天數</td><td><code>expected_harvest − today</code></td><td>—</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3>🔮 AI 預測 Dashboard（前瞻／時機）</h3>
+    <div class="wide">
+    <table class="tbl">
+      <thead><tr><th>KPI</th><th>模型輸出</th></tr></thead>
+      <tbody>
+        <tr><td>收成預測</td><td>回歸 → harvest_date, avg_size_g, biomass_kg + 信賴區間</td></tr>
+        <tr><td>疾病風險指數</td><td>分類 P(疾病爆發 in 7d) × 100</td></tr>
+        <tr><td>死亡率預測</td><td>時序/回歸 → predicted_mortality_pct（7/14 天）</td></tr>
+        <tr><td>最佳出售時間</td><td><code>argmax_t[ 預測生物量(t) × 預測市價(t) − 累積飼料成本(t) ]</code></td></tr>
+        <tr><td>利潤預測</td><td>預測收入 − 預測總成本</td></tr>
+        <tr><td>建議信賴度</td><td>confidence（模型不確定性，低信賴用灰階呈現）</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="callout risk"><b>⚠️ 最弱環節</b>「最佳出售時間」公式藏了你目前拿不到的變數——<strong>未來市價</strong>。MVP 建議先簡化為「最佳生物量收成窗口」（不含市價），市價當 V2 再接（爬產地價／與盤商合作／使用者自填）。</div>
+  </section>
+
+  <!-- PART 4 -->
+  <section id="p4">
+    <h2>🤖 Part 4 · AI 模型設計</h2>
+    <p class="lead">冷啟動下的漸進式智能：每個模型拆成 V0（規則）→ V1（ML）→ V2（深度/跨場），先做「不需要 AI 的 AI 產品」。</p>
+
+    <h3>三大引擎</h3>
+    <table class="tbl">
+      <thead><tr><th>引擎</th><th>模型</th><th>餵給</th><th>冷啟動可行性</th></tr></thead>
+      <tbody>
+        <tr><td>A 預測</td><td>死亡率 / 收成時間 / FCR / 利潤</td><td>CEO + AI 預測</td><td>需歷史批次，V0 用物理曲線</td></tr>
+        <tr><td>B 異常偵測</td><td>水質異常 / 疾病風險 / 成長異常</td><td>場長 + AI 預測</td><td class="good">冷啟動最可行，立即有價值</td></tr>
+        <tr><td>C 建議引擎</td><td>今日投餵 / 換水 / 用藥 / 出售</td><td>場長</td><td>規則 + 預測結果組合</td></tr>
+      </tbody>
+    </table>
+
+    <h3>引擎 A：預測模型（三代演進）</h3>
+    <div class="wide">
+    <table class="tbl">
+      <thead><tr><th>目標</th><th>V0 冷啟動</th><th>V1（1–2 季資料）</th><th>V2 規模化</th></tr></thead>
+      <tbody>
+        <tr><td>死亡率</td><td>環境偏離度規則評分</td><td>XGBoost/LightGBM 回歸</td><td>時序 + 跨場遷移學習</td></tr>
+        <tr><td>收成時間</td><td>品種標準生長曲線擬合</td><td>梯度提升回歸</td><td>LSTM/TFT</td></tr>
+        <tr><td>FCR</td><td>物理公式</td><td>GBM 回歸</td><td>多變量時序</td></tr>
+        <tr><td>利潤</td><td>預測產量×自填價−成本</td><td>+ 成本預測</td><td>蒙地卡羅情境模擬</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <h4>特徵工程（Data Ops 主場）</h4>
+    <table class="tbl"><tbody>
+      <tr><td>時序聚合</td><td>溶氧/pH/氨氮 的日均·日波動·連續低於閾值時數·7日趨勢斜率；累積投餵·滾動 FCR；環境劇變事件計數</td></tr>
+      <tr><td>生物特徵</td><td>日齡·放養密度·品種·放養規格·生長曲線偏離度</td></tr>
+      <tr><td>情境特徵</td><td>季節·氣溫(天氣 API)·地區·歷史該場死亡率</td></tr>
+      <tr><td>派生風險</td><td>「水質壓力指數」= Σ各指標偏離標準的加權程度（自訂複合特徵）</td></tr>
+    </tbody></table>
+    <p class="lead">V1 主力用梯度提升樹（可解釋、樣本少也穩）；V2 才上時序深度模型；不確定性用分位數回歸輸出信賴帶。</p>
+
+    <h3>引擎 B：異常偵測（MVP 首發）</h3>
+    <table class="tbl"><tbody>
+      <tr><td>水質異常</td><td>V0 閾值＋變化率規則（<span class="good">零訓練資料即可上線</span>）→ V1 移動 z-score / Isolation Forest → V2 自編碼器</td></tr>
+      <tr><td>疾病風險</td><td>V0「水質異常＋攝食驟降＋死亡上升」組合規則 → V1 LightGBM 分類（label 來自 HEALTH_EVENT）</td></tr>
+      <tr><td>成長異常</td><td>V0 生長曲線偏離 &gt;X% → V1 殘差分析</td></tr>
+    </tbody></table>
+
+    <h3>引擎 C：每日建議（產品靈魂）</h3>
+    <table class="tbl">
+      <thead><tr><th>每日建議</th><th>決策邏輯</th></tr></thead>
+      <tbody>
+        <tr><td>今日建議投餵量</td><td>V0：品種投餵率表 × 估算生物量 × 水溫修正；V1：在生長與 FCR 間最佳化</td></tr>
+        <tr><td>是否換水</td><td>V0：氨氮/亞硝酸/pH 超標 → 建議換水 N%</td></tr>
+        <tr><td>是否需用藥</td><td class="warn">V0 保守，附「請獸醫確認」免責；MVP 建議只做風險告警不給藥</td></tr>
+        <tr><td>是否提前出售</td><td>V0：最佳生物量收成窗口；V2：含市價的利潤最大化</td></tr>
+      </tbody>
+    </table>
+    <p class="lead">每條建議必須附可解釋理由（rationale），例：「氨氮連續 2 天超標 0.8ppm，建議換水 20%」——養殖戶不會聽黑箱。</p>
+
+    <h3>AI 資料飛輪（越用越準＝護城河）</h3>
+    <div class="flow">
+      <div class="node">更多場上線</div><div class="arrow">→</div>
+      <div class="node">更多批次完整週期資料</div><div class="arrow">→</div>
+      <div class="node">模型重訓更準</div><div class="arrow">→</div>
+      <div class="node">建議更可信</div><div class="arrow">→</div>
+      <div class="node">更多標註回報</div><div class="arrow">↺</div>
+    </div>
+
+    <div class="callout tip"><b>🎯 AI MVP（V0，上線即交付）= 養蝦水質守護 + 規則建議</b>① 水質異常偵測（純規則，無需訓練，救命級價值）② 規則式每日投餵/換水建議 ③ 收成時間預測 V0（品種曲線）。暫不做：ML 死亡率/疾病分類/市價出售最佳化（等資料）。<strong>第一天就有可賣的東西，且每個使用者都在幫你累積 ML 標註資料。</strong></div>
+    <div class="callout risk"><b>⚠️ 最弱環節</b>所有預測都建立在「生物量/存活尾數估算準確」之上，但這恰是養殖最不準的數字（水裡數不清）。MVP 必須同時設計「標準化抽樣 SOP + App 引導記錄」，否則 garbage in garbage out。AI 公司其實一半是資料採集公司。</div>
+  </section>
+
+  <!-- PART 5 -->
+  <section id="p5">
+    <h2>💼 Part 5 · 商業模式比較</h2>
+    <p class="lead">判準：哪個模式最大化你的 Data Ops/AI 優勢、最小化你不擅長的重資產與生物風險。</p>
+
+    <div class="wide">
+    <table class="tbl">
+      <thead><tr><th>維度</th><th>A 自己養殖</th><th>B AI SaaS</th><th>C AI+加盟</th><th>D AI+IoT</th></tr></thead>
+      <tbody>
+        <tr><td>初期投入</td><td class="bad">極高（數千萬）</td><td class="good">低（數百萬）</td><td class="warn">中高</td><td class="warn">中</td></tr>
+        <tr><td>毛利率</td><td class="bad">15–35%</td><td class="good">70–85%</td><td class="warn">40–60%</td><td class="warn">30–50%</td></tr>
+        <tr><td>可擴張性</td><td class="bad">差（線性）</td><td class="good">極佳（指數）</td><td class="warn">中</td><td class="warn">中</td></tr>
+        <tr><td>主要風險</td><td class="bad">生物風險＋價格</td><td class="warn">獲客難/付費意願低</td><td class="bad">加盟管理/生物風險</td><td class="warn">庫存/維修/低價競爭</td></tr>
+        <tr><td>資料取得</td><td class="good">自有但僅一場</td><td class="bad">最難（雞生蛋）</td><td class="good">強</td><td class="good">最強（硬體即入口）</td></tr>
+        <tr><td>優勢匹配</td><td class="bad">低</td><td class="good">高</td><td class="warn">中</td><td class="good">高</td></tr>
+        <tr><td>5 年規模</td><td>數千萬，單點</td><td class="good">數億 ARR，可跨國</td><td>數億，區域龍頭</td><td class="good">數億，軟硬整合</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div class="callout note"><b>關鍵洞察：B 與 D 不是二選一</b>純 B 卡在「沒感測器＝沒資料」；純 D 淪為低毛利硬體商。<strong>解法＝D 做入口、B 做主體</strong>：用 IoT 感測器（補貼/租賃）當資料水龍頭與獲客鉤子，真正收費與護城河在上層 SaaS 訂閱與 AI 建議。硬體不賺錢沒關係，它解決資料死結。</div>
+
+    <h3>🏆 主推：D→B 混合（IoT 入口 + SaaS 主體）</h3>
+    <table class="tbl"><tbody>
+      <tr><td>灘頭堡</td><td>D+B：感測器綁 SaaS 訂閱，先打養蝦</td></tr>
+      <tr><td>成長期</td><td>B 為主：訂閱 + AI 建議 + 數據加值導流抽佣</td></tr>
+      <tr><td>規模化</td><td>選擇性加 C：對頂尖客戶做包銷/品牌增值，但不自己重資產養殖</td></tr>
+      <tr><td class="bad">絕不做</td><td>純 A：把高估值軟體腦袋綁死在低毛利生物財，戰略錯誤</td></tr>
+    </tbody></table>
+
+    <h3>收入結構（多層變現，隨時間解鎖）</h3>
+    <table class="tbl">
+      <thead><tr><th>層</th><th>來源</th><th>毛利</th><th>何時上</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>SaaS 訂閱（按池/場/分級）</td><td class="good">高</td><td>Day 1 主力</td></tr>
+        <tr><td>2</td><td>IoT 硬體（賣斷/租賃）</td><td class="warn">低-中</td><td>Day 1 入口</td></tr>
+        <tr><td>3</td><td>數據加值導流（飼料/動保/種苗抽佣）</td><td class="good">高</td><td>有規模後</td></tr>
+        <tr><td>4</td><td>金融加值（養殖保險、收成預售融資資料背書）</td><td class="good">極高</td><td>後期殺手鐧</td></tr>
+        <tr><td>5</td><td>數據洞察報告（賣飼料商/政府/保險）</td><td class="good">極高</td><td>跨場資料夠厚後</td></tr>
+      </tbody>
+    </table>
+    <div class="callout risk"><b>⚠️ 最弱環節</b>硬體是你最不擅長卻最關鍵的環節（開模/庫存/裝機/維修/防生物附著）。最大風險不是 AI 做不出來，是感測器在魚塭爛掉、養殖戶嫌麻煩拔掉。戰略上要<strong>敢用硬體虧損換資料規模</strong>，別把硬體當利潤中心去保護毛利。</div>
+  </section>
+
+  <!-- PART 6 -->
+  <section id="p6">
+    <h2>🗺 Part 6 · 5 年路線圖</h2>
+    <p class="lead">北極星終局：成為亞洲養殖業的「決策 OS + 數據徵信中心」。蝦（深度）→ 魚（廣度）→ 家禽（規模）→ 出海亞洲。</p>
+
+    <div class="flow">
+      <div class="node">Y1 灘頭堡<br>蝦·台灣·硬體可靠度</div><div class="arrow">→</div>
+      <div class="node">Y2 資料飛輪<br>蝦+魚·AI V1·PMF</div><div class="arrow">→</div>
+      <div class="node">Y3 規模化<br>家禽·數據加值</div><div class="arrow">→</div>
+      <div class="node">Y4 平台化<br>金融/保險·API</div><div class="arrow">→</div>
+      <div class="node">Y5 亞洲化<br>東南亞·徵信中心</div>
+    </div>
+
+    <div class="timeline">
+      <div class="tl">
+        <h4>第 1 年 · 灘頭堡 — 活下來，證明硬體+規則建議有人要</h4>
+        養蝦 MVP：IoT 水質感測 + 即時異常告警 + 規則式每日建議 + 收成 V0 + 場長/CEO Dashboard。核心驗「硬體現場可靠度」與「養殖戶願不願每天用」。
+        <div class="meta"><span>👥 客戶 10–30 場（含 1 自營示範場）</span><span>💰 NT$ 數百萬（保本，追留存）</span><span>🧑‍💻 5–8 人</span><span>⚙️ TimescaleDB·規則引擎·告警·抽樣 SOP·多租戶</span></div>
+      </div>
+      <div class="tl">
+        <h4>第 2 年 · 資料飛輪 — 拿到 PMF，AI 從規則升級 ML</h4>
+        累積跨場收成標籤 → AI V1（死亡率/FCR/收成 ML、疾病風險分類）；擴出養魚（同水產引擎）。
+        <div class="meta"><span>👥 100–250 場</span><span>💰 千萬級 ARR</span><span>🧑‍💻 15–25 人</span><span>⚙️ MLOps·不確定性量化·首份跨場 benchmark</span></div>
+      </div>
+      <div class="tl">
+        <h4>第 3 年 · 規模化 — 跨入家禽（新引擎）+ 數據加值變現</h4>
+        上線家禽引擎（環控，驗證 OS 跨產業）；啟動數據加值導流（飼料/動保抽佣）。
+        <div class="meta"><span>👥 500–1,000 場</span><span>💰 數千萬～近億 ARR</span><span>🧑‍💻 30–50 人</span><span>⚙️ 生產單元抽象驗證·合作 API·資料治理</span></div>
+      </div>
+      <div class="tl">
+        <h4>第 4 年 · 平台化 — 從工具變基礎設施（金融殺手鐧）</h4>
+        推出養殖保險/收成預售融資的資料背書；開放 API/生態，飼料商/保險公司接入。
+        <div class="meta"><span>👥 2,000–4,000 場 + 機構客戶</span><span>💰 數億 ARR</span><span>🧑‍💻 60–100 人</span><span>⚙️ 保險級風險評分·合規稽核·即時產業指數</span></div>
+      </div>
+      <div class="tl">
+        <h4>第 5 年 · 亞洲化 — 出海，成為亞洲養殖徵信中心</h4>
+        進東南亞（越南/印度/印尼白蝦，市場是台灣數十倍）；模型遷移在地化；養豬等新品類。
+        <div class="meta"><span>👥 1 萬+ 場，跨 3–5 國</span><span>💰 數億～十億級 ARR</span><span>🧑‍💻 100–200 人跨國</span><span>⚙️ 多國多幣別·聯邦學習·「養殖業彭博」終端</span></div>
+      </div>
+    </div>
+
+    <h3>五年北極星與護城河累積</h3>
+    <table class="tbl">
+      <thead><tr><th>年</th><th>北極星焦點</th><th>護城河厚度</th></tr></thead>
+      <tbody>
+        <tr><td>Y1</td><td>週活躍場數 + 感測器在線率</td><td>薄（產品）</td></tr>
+        <tr><td>Y2</td><td>留存 + 模型準度 vs 經驗</td><td>中（飛輪啟動）</td></tr>
+        <tr><td>Y3</td><td>跨產業場數 + 加值收入佔比</td><td>中厚（跨場資料量）</td></tr>
+        <tr><td>Y4</td><td>機構採信度 + 平台 GMV</td><td>厚（金融網路效應）</td></tr>
+        <tr><td>Y5</td><td>跨國覆蓋 + 產業指數影響力</td><td class="good">極厚（亞洲資料壟斷性）</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ENTRY -->
+  <section id="entry">
+    <h2>⭐ 最佳切入點分析（Best Entry Point）</h2>
+    <div class="callout tip" style="font-size:15px">以<strong>養蝦</strong>為單一品類、<strong>台灣中大型集約化白蝦場</strong>為首批客戶，用<strong>補貼/租賃的 IoT 水質感測器</strong>當資料入口與獲客鉤子，第一版只交付「<strong>即時異常告警 + 規則式每日建議</strong>」這個不需要 AI 訓練資料、卻能避免整池暴斃的救命功能；用每個收成週期累積跨場標註資料餵養資料飛輪，再橫向複製到魚、縱向複製到家禽，最終成為亞洲養殖業的決策 OS 與數據徵信中心。</div>
+    <h4>三個決定生死的假設（必須最先驗證）</h4>
+    <div class="entry">
+      <div class="e"><b>🔴 硬體現場可靠度</b><br>感測器在魚塭活得久、養殖戶不拔 —— Y1 命門</div>
+      <div class="e"><b>🟡 付費意願</b><br>養殖戶願為「避免一次暴斃」付月費 —— Y1–Y2</div>
+      <div class="e"><b>🟡 資料飛輪轉速</b><br>收成週期夠快累積出可用 ML 標籤 —— Y2</div>
+    </div>
+  </section>
+
+  <!-- SPEC -->
+  <section id="spec">
+    <h2>📋 產品規格摘要</h2>
+    <div class="specgrid">
+      <div class="k">產品名</div><div>Aquaculture OS（養殖營運系統，暫名）</div>
+      <div class="k">核心 JTBD</div><div>「當我管理養殖池時，幫我在災難發生前 12 小時預警、並告訴我今天該做什麼，讓我不要整池歸零、不要浪費飼料」</div>
+      <div class="k">MVP</div><div>蝦·水質異常告警 + 規則式每日建議 + 收成 V0 + 三張 Dashboard</div>
+      <div class="k">商業模式</div><div>D→B（IoT 入口虧損換資料 + SaaS 訂閱高毛利主體 + 後期數據/金融加值）</div>
+      <div class="k">護城河</div><div>跨場跨季養殖標註資料（資料網路效應，難複製）</div>
+      <div class="k">北極星</div><div>週活躍養殖場數 ×（模型避損價值）</div>
+      <div class="k">終局</div><div>亞洲養殖業決策 OS + 數據徵信中心</div>
+    </div>
+
+    <div class="callout note" style="margin-top:18px"><b>⚠️ 本次被簡化／未深入展開的環節（可回補）</b>
+      • Persona / Journey Map（被六部分結構取代，未獨立產出）<br>
+      • April Dunford 競爭定位（相對感測器商/環控商你是什麼類別）<br>
+      • Pre-mortem 事前驗屍（這產品 2 年後死掉的 10 種死法）
+    </div>
+    <div class="callout risk"><b>💡 全藍圖最弱環節（總體自檢）</b>最脆弱的不是任何技術或模型，而是<strong>我們始終沒有真正跟養殖戶談過</strong>。所有痛點、付費意願、硬體接受度都是推論而非驗證。下一步真正該做的不是寫程式，是去找 5–10 個白蝦場主聊一個下午——驗證「整池暴斃的痛 + 願不願裝感測器 + 願付多少」。藍圖再漂亮，PMF 只能在塘邊找到。</div>
+  </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="fwrap">
+    <h4>框架出處 · Framework Attribution</h4>
+    <div class="wide">
+    <table class="tbl">
+      <thead><tr><th>思想家</th><th>關鍵貢獻</th><th>來源</th></tr></thead>
+      <tbody>
+        <tr><td>Richard Rumelt</td><td>Good Strategy / Kernel（Diagnosis·Policy·Actions）</td><td>《Good Strategy Bad Strategy》</td></tr>
+        <tr><td>Gibson Biddle</td><td>DHM 模型（Delight·Hard-to-copy·Margin）</td><td>Lenny's Podcast</td></tr>
+        <tr><td>Clayton Christensen</td><td>Jobs to Be Done</td><td>《Competing Against Luck》</td></tr>
+        <tr><td>Amazon</td><td>Working Backwards / PR-FAQ</td><td>《Working Backwards》</td></tr>
+        <tr><td>Marty Cagan</td><td>Outcome over Output, Product Discovery</td><td>《Inspired》《Empowered》</td></tr>
+        <tr><td>Teresa Torres</td><td>Continuous Discovery</td><td>《Continuous Discovery Habits》</td></tr>
+        <tr><td>Shreyas Doshi</td><td>Three Levels of Product Work, Pre-mortem</td><td>Lenny's Podcast</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="disc">
+      📦 完整模式 Full Mode · 👔 對象：創辦人／高層 · 📅 產出日期 2026-06-16 ·
+      Aquaculture OS 產品藍圖。市場數字為量級估算，投資決策前須以一手產業報告替換。本文件為產品規劃文件，非工程實作。
+    </div>
+  </div>
+</footer>
+
+<script>
+// TOC active highlight on scroll
+const links = [...document.querySelectorAll('nav.toc a')];
+const map = {};
+links.forEach(a=>{ const id=a.getAttribute('href').slice(1); const el=document.getElementById(id); if(el) map[id]=a; });
+const obs = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      links.forEach(a=>a.classList.remove('active'));
+      const a = map[e.target.id]; if(a) a.classList.add('active');
+    }
+  });
+},{rootMargin:'-20% 0px -70% 0px', threshold:0});
+Object.values(map).length && document.querySelectorAll('main section').forEach(s=>obs.observe(s));
+</script>
+</body>
+</html>
